@@ -781,17 +781,18 @@ class SistemaNezahualcoyotl:
             numero_avisos = 0
 
         texto_campana = f"🔔 {numero_avisos}" if numero_avisos else "🔔"
-        self.boton_campana = self.boton(
-            barra, texto_campana,
-            lambda: self.ir("Avisos")
-        )
-        self.boton_campana.pack(side="right", padx=5, pady=9)
-        self.root.after(30000, self.actualizar_campana)
+frame_salir = tk.Frame(menu, bg=self.oscuro)
+frame_salir.pack(side="bottom", fill="x", padx=10, pady=12)
 
-        self.boton(
-            barra, "Salir", self.cerrar_sesion
-        ).pack(side="right", padx=5, pady=9)
-
+tk.Button(
+    frame_salir, text="Cerrar sesión",
+    command=self.cerrar_sesion,
+    bg="#DC2626", fg="white",
+    font=("Segoe UI", 10, "bold"),
+    relief="flat", cursor="hand2",
+    padx=12, pady=10
+).pack(fill="x")
+        
         cuerpo = tk.Frame(principal, bg=FONDO)
         cuerpo.pack(fill="both", expand=True)
 
