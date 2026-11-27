@@ -48,10 +48,8 @@ ESTADOS_ASISTENCIA = [
     "Presente", "Falta", "Retardo", "Justificante"
 ]
 
-
 def conectar():
     return mysql.connector.connect(**DB_CONFIG)
-
 
 def verificar_password(password, guardada):
     if guardada is None:
@@ -82,7 +80,63 @@ def verificar_password(password, guardada):
             return True
 
     return False
+# 6 - DIRECTOR Y DOCENTES PUEDEN AGREGAR, NO SEPARADO
 
+def obtener_menu(self):
+    return [
+        "Inicio",
+        "Mis grupos",
+        "Pase de lista",
+        "Registrar retardo/falta",
+        "Conducta docente",
+        "Autocontrol",
+        "Registrar incidencia",
+        "Justificantes docente",
+        "Mis reportes",
+        "Retardos y faltas",
+        "Conducta",
+        "Justificantes",
+        "Reportes generales",
+        "Carta compromiso",
+        "Creación de usuarios",
+        "Buscar",
+        "Gráficos",
+        "Personalizado"
+    ]
+
+def ir(self, nombre):
+    self.vista_actual = nombre
+    for opcion, boton_menu in getattr(self, "botones_menu", {}).items():
+        seleccionado = opcion == nombre
+        boton_menu.configure(
+            bg=AZUL_CLARO if seleccionado else self.oscuro,
+            fg=AZUL if seleccionado else BLANCO,
+            font=("Segoe UI", 10, "bold" if seleccionado else "normal")
+        )
+
+    self.limpiar_contenido()
+    vistas = {
+        "Inicio": self.pantalla_inicio,
+        "Mis grupos": self.pantalla_grupos,
+        "Pase de lista": self.pantalla_pase_lista,
+        "Registrar retardo/falta": self.pantalla_retardos,
+        "Conducta docente": self.pantalla_conducta,
+        "Autocontrol": self.pantalla_autocontrol,
+        "Registrar incidencia": self.pantalla_incidencia,
+        "Justificantes docente": self.pantalla_justificantes,
+        "Mis reportes": self.pantalla_reportes,
+        "Retardos y faltas": self.pantalla_director_retardos_faltas,
+        "Conducta": self.pantalla_director_conducta,
+        "Justificantes": self.pantalla_director_justificantes,
+        "Reportes generales": self.pantalla_reportes_generales,
+        "Carta compromiso": self.pantalla_carta,
+        "Creación de usuarios": self.pantalla_usuarios,
+        "Gráficos": self.pantalla_graficas,
+        "Personalizado": self.pantalla_personalizado,
+        "Buscar": self.pantalla_buscar,
+        "Avisos": self.pantalla_avisos
+    }
+    vistas.get(nombre, self.pantalla_inicio)()
 
 def crear_tablas():
     """Crea tablas auxiliares sin borrar tablas existentes."""
